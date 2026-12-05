@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор | ТСЖ «Комфорт-Сити»</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="index.html">ТСЖ «Комфорт-Сити»</a>
+        <nav aria-label="Основное меню">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">О ТСЖ</a></li>
+                <li><a href="services.html" class="nav-link">Услуги и тарифы</a></li>
+                <li><a href="calculator.html" class="nav-link active" aria-current="page">Калькулятор</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <section class="page-section active">
+            <div class="page-heading">
+                <p class="eyebrow">ПОКАЗАНИЯ СЧЁТЧИКОВ</p>
+                <h1>Калькулятор платежей</h1>
+            </div>
+            <p>Введите начальные и конечные показания счётчиков. Калькулятор покажет расход и стоимость по каждой услуге.</p>
+
+            <form id="calculator-form" class="calc-form" novalidate>
+                <!-- Электроэнергия -->
+                <fieldset class="meter-group">
+                    <legend class="form-group-title">Электроэнергия <span data-tariff="electro">5,40 ₽</span></legend>
+                    <div class="form-row">
+                    <div class="input-group">
+                        <label for="electro-start">Начальное показание</label>
+                        <input type="number" id="electro-start" min="0" max="99999999" step="0.001" inputmode="decimal" placeholder="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="electro-end">Конечное показание</label>
+                        <input type="number" id="electro-end" min="0" max="99999999" step="0.001" inputmode="decimal" placeholder="0" required>
+                    </div>
+                </div>
+                </fieldset>
+
+                <!-- ХВС -->
+                <fieldset class="meter-group">
+                    <legend class="form-group-title">Холодная вода <span data-tariff="hvs">45,00 ₽</span></legend>
+                    <div class="form-row">
+                    <div class="input-group">
+                        <label for="hvs-start">Начальное показание</label>
+                        <input type="number" id="hvs-start" min="0" max="99999999" step="0.001" inputmode="decimal" placeholder="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="hvs-end">Конечное показание</label>
+                        <input type="number" id="hvs-end" min="0" max="99999999" step="0.001" inputmode="decimal" placeholder="0" required>
+                    </div>
+                </div>
+                </fieldset>
+
+                <!-- ГВС -->
+                <fieldset class="meter-group">
+                    <legend class="form-group-title">Горячая вода <span data-tariff="gvs">190,00 ₽</span></legend>
+                    <div class="form-row">
+                    <div class="input-group">
+                        <label for="gvs-start">Начальное показание</label>
+                        <input type="number" id="gvs-start" min="0" max="99999999" step="0.001" inputmode="decimal" placeholder="0" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="gvs-end">Конечное показание</label>
+                        <input type="number" id="gvs-end" min="0" max="99999999" step="0.001" inputmode="decimal" placeholder="0" required>
+                    </div>
+                </div>
+
+                </fieldset>
+                <p class="form-error" id="form-error" role="alert" hidden></p>
+                <button type="submit" id="calc-btn" class="submit-btn">Рассчитать стоимость</button>
+                <div class="form-actions">
+                    <button type="button" class="secondary-btn" id="fill-example">Заполнить пример</button>
+                    <button type="reset" class="secondary-btn">Очистить</button>
+                </div>
+            </form>
+
+            <!-- Результаты расчета -->
+            <div id="calc-result" class="result-box" aria-live="polite" hidden>
+                <h2>Итоговый расчёт</h2>
+                <div id="result-details"></div>
+                <div class="total-price">К оплате: <span id="total-sum">0 ₽</span></div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">ТСЖ «Комфорт-Сити» · Учебный проект</footer>
+</body>
+</html>

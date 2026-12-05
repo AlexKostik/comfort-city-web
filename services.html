@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги и тарифы | ТСЖ «Комфорт-Сити»</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="index.html">ТСЖ «Комфорт-Сити»</a>
+        <nav aria-label="Основное меню">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">О ТСЖ</a></li>
+                <li><a href="services.html" class="nav-link active" aria-current="page">Услуги и тарифы</a></li>
+                <li><a href="calculator.html" class="nav-link">Калькулятор</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <section class="page-section active">
+            <div class="page-heading">
+                <p class="eyebrow">КОММУНАЛЬНЫЕ УСЛУГИ</p>
+                <h1>Услуги и тарифы</h1>
+            </div>
+            <p>Фиксированные учебные тарифы на электроэнергию и воду.</p>
+            <div class="table-wrap">
+            <table class="tariffs-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Услуга</th>
+                        <th scope="col">Единица измерения</th>
+                        <th scope="col">Тариф</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Электроэнергия</td>
+                        <td>кВт·ч</td>
+                        <td data-tariff="electro">5,40 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Холодное водоснабжение (ХВС)</td>
+                        <td>м³</td>
+                        <td data-tariff="hvs">45,00 ₽</td>
+                    </tr>
+                    <tr>
+                        <td>Горячее водоснабжение (ГВС)</td>
+                        <td>м³</td>
+                        <td data-tariff="gvs">190,00 ₽</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+            <div class="quick-actions"><a class="action-link" href="calculator.html">Перейти к расчёту</a></div>
+        </section>
+    </main>
+    <footer class="footer">ТСЖ «Комфорт-Сити» · Учебный проект</footer>
+</body>
+</html>

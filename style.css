@@ -1,0 +1,354 @@
+/* Общие стили оформления */
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #15598a;
+    --accent-color: #18774c;
+    --bg-color: #f8f9fa;
+    --text-color: #333;
+    --card-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1000px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 20px;
+    flex: 1;
+}
+
+/* Элемент анимации меню при наведении */
+.header {
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 50px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li {
+    margin-left: 20px;
+}
+
+.nav-link {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: white;
+    background-color: var(--secondary-color);
+    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Появление содержимого отдельной страницы */
+.page-section.active {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    animation: fadeInUp 0.45s ease;
+}
+
+/* Стили контента (Сетка карточек и Таблица) */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.feature-card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(44, 62, 80, 0.12);
+}
+
+.tariffs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.tariffs-table th, .tariffs-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.tariffs-table th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Стили формы и Калькулятора */
+.calc-form {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-top: 25px;
+}
+
+.form-group-title {
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 20px 0 10px 0;
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 10px;
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+
+.input-group {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: #666;
+}
+
+.input-group input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+}
+
+/* Анимация кнопки расчета (переход цвета) */
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.4s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: var(--accent-color);
+    transform: scale(1.01);
+}
+
+/* Стили вывода результатов с анимацией раскрытия */
+.result-box {
+    margin-top: 30px;
+    background: #e8f8f5;
+    border-left: 6px solid var(--accent-color);
+    padding: 20px;
+    border-radius: 0 8px 8px 0;
+    animation: slideDown 0.4s ease forwards;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.total-price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-top: 15px;
+    color: var(--primary-color);
+}
+
+.footer {
+    background-color: var(--primary-color);
+    color: #d3dee6;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Ключевые кадры для анимации появления формы/результатов */
+@media (max-width: 700px) {
+    .header {
+        flex-direction: column;
+        padding: 20px 16px;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-menu li {
+        margin: 8px;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 16px;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Общие элементы и адаптация к узкому экрану */
+.logo { color: white; text-decoration: none; }
+.container { margin-block: 22px 40px; }
+.page-heading {
+    background: linear-gradient(115deg, #253d59, #125474);
+    color: white;
+    padding: clamp(24px, 5vw, 46px);
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+.page-heading h1 {
+    font-size: clamp(1.7rem, 4.5vw, 2.8rem);
+    line-height: 1.15;
+    margin: 0;
+}
+.eyebrow {
+    color: #d2eafa;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    margin: 0 0 12px;
+}
+.feature-card h2 { font-size: 1.08rem; margin-top: 0; }
+.feature-card p { margin-bottom: 0; }
+.table-wrap { overflow-x: auto; }
+.tariffs-table td:last-child, .tariffs-table th:last-child { white-space: nowrap; }
+.quick-actions, .form-actions {
+    display: flex;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 22px;
+}
+.quick-actions a { color: var(--secondary-color); }
+.quick-actions .action-link {
+    padding: 9px 16px;
+    color: white;
+    background: var(--secondary-color);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color .25s ease;
+}
+.quick-actions .action-link:hover { background: var(--accent-color); }
+.meter-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.form-group-title { margin: 8px 0; }
+.form-group-title span { margin-left: .35rem; font-size: .85rem; font-weight: 500; color: #44576a; }
+.form-row { gap: 12px 20px; }
+.input-group { min-width: 0; }
+.input-group input { width: 100%; }
+.input-group input[aria-invalid="true"] { border-color: #a12132; }
+.form-error { background: #fff0ef; color: #89192b; padding: 10px 12px; border-radius: 6px; }
+.secondary-btn {
+    font: inherit;
+    font-size: .9rem;
+    background: white;
+    color: var(--secondary-color);
+    border: 1px solid #bfccd7;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+.secondary-btn:hover { background: #f0f7fc; }
+:focus-visible { outline: 2px solid #1683b1; outline-offset: 3px; }
+.header :focus-visible { outline-color: #b7e5ff; }
+.result-box h2 { font-size: 1.18rem; margin-top: 0; }
+@media (max-width: 760px) {
+    .header { padding: 13px 18px; flex-wrap: wrap; gap: 8px; }
+    .nav-menu { flex-wrap: wrap; gap: 3px; }
+    .nav-menu li { margin-left: 0; }
+    .nav-link { display: block; padding: 6px 9px; font-size: .9rem; }
+    .container { padding: 16px; }
+    .calc-form { padding: 18px; }
+    .tariffs-table th, .tariffs-table td { padding: 10px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}
